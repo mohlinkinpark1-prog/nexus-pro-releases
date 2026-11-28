@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4f6bff">
 <title>Suivi de réparation — NEXUS PRO</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b74ff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M22 46V18h6l9 14V18h5v28h-6l-9-14v14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 gradientUnits=%22userSpaceOnUse%22 x1=%2236%22 y1=%2236%22 x2=%2284%22 y2=%2284%22%3E%3Cstop offset=%220%22 stop-color=%22%234266F5%22/%3E%3Cstop offset=%221%22 stop-color=%22%230CA9C9%22/%3E%3C/linearGradient%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Cline x1=%2248%22 y1=%2248%22 x2=%2272%22 y2=%2272%22 stroke=%22%23000%22 stroke-width=%2225%22/%3E%3C/mask%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 rx=%2230%22 fill=%22%230B1222%22/%3E%3Cline x1=%2236%22 y1=%2284%22 x2=%2284%22 y2=%2236%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linecap=%22round%22 mask=%22url%28%23m%29%22/%3E%3Cline x1=%2236%22 y1=%2236%22 x2=%2284%22 y2=%2284%22 stroke=%22url%28%23g%29%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f4f6fb; --surface:#fff; --ink:#0f172a; --muted:#5b6478; --line:#e3e7f0;
@@ -37,7 +37,7 @@
 
   /* En-tête */
   .top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-  .logo{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 4px 14px rgba(79,107,255,.28)}
+  .logo{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 6px 16px rgba(11,18,34,.28)}
   .top b{display:block;font-size:15px;letter-spacing:.08em}
   .top span{display:block;font-size:13px;color:var(--muted)}
 
@@ -106,10 +106,14 @@
 <body>
 <div class="shell">
   <header class="top">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-      <rect width="64" height="64" rx="14" fill="url(#lg)"/>
-      <path d="M22 46V18h6l9 14V18h5v28h-6l-9-14v14z" fill="#fff"/>
+    <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="34" y1="34" x2="86" y2="86"><stop offset="0" stop-color="#4266F5"/><stop offset="1" stop-color="#0CA9C9"/></linearGradient>
+        <mask id="lm" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><line x1="50" y1="50" x2="70" y2="70" stroke="#000" stroke-width="28"/></mask>
+      </defs>
+      <rect width="120" height="120" rx="30" fill="#0B1222"/>
+      <line x1="34" y1="86" x2="86" y2="34" stroke="#fff" stroke-width="20" stroke-linecap="round" mask="url(#lm)"/>
+      <line x1="34" y1="34" x2="86" y2="86" stroke="url(#lg)" stroke-width="20" stroke-linecap="round"/>
     </svg>
     <div><b>NEXUS PRO</b><span>Suivi de réparation</span></div>
   </header>
