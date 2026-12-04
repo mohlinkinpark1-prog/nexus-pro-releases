@@ -1,0 +1,11 @@
+// Cloudflare (Workers & Pages) : ne publie que la landing, pas tout le dossier docs/
+// (les vidéos de docs/videos dépassent la limite de 25 Mo par fichier).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "nexuspro",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "docs/landing",
+    "not_found_handling": "single-page-application"
+  }
+}
