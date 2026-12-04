@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video tutorials · NEXUS PRO</title>
+<meta name="description" content="8 tutorials, 30 seconds each, to get started with NEXUS PRO, the repair shop software.">
+<style>
+  :root { --bg:#070d24; --card:#0f1a3d; --ink:#eef2ff; --muted:#9fb0d8; --accent:#5b86ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background:radial-gradient(90% 60% at 50% 0%, #142a6e, var(--bg) 60%); color:var(--ink); min-height:100vh; }
+  header { max-width:1100px; margin:0 auto; padding:40px 20px 12px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  header a { color:var(--muted); text-decoration:none; font-size:14px; }
+  .langs a { padding:6px 12px; border-radius:99px; border:1px solid rgba(255,255,255,.15); margin-left:6px; }
+  .langs a[aria-current] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  h1 { font-size:clamp(30px,5vw,48px); margin:14px 0 6px; letter-spacing:-1px; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--muted); font-size:18px; margin:0; }
+  .lead.ar { font-size:20px; margin-top:6px; }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px 60px; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:14px; position:relative; scroll-margin-top:20px; }
+  .card:target { outline:3px solid var(--accent); }
+  .num { position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:99px; background:linear-gradient(135deg,#7fa6ff,#5ee0f5); color:#0b1222; font-weight:800; display:grid; place-items:center; }
+  h2 { font-size:17px; margin:2px 40px 4px 0; min-height:2.4em; }
+  .ar { color:var(--muted); margin:0 0 10px; font-size:16px; text-align:right; }
+  video { width:100%; border-radius:12px; background:#000; aspect-ratio:9/16; display:block; }
+  footer { text-align:center; color:var(--muted); padding:0 20px 40px; font-size:14px; }
+  footer a { color:#25d366; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a href="../../landing/?lang=en">← NEXUS PRO</a>
+    <span class="langs"><a href="../?lang=fr">FR · ع</a><a href="./" aria-current="page">EN</a></span>
+  </div>
+  <h1>Video <span>tutorials</span></h1>
+  <p class="lead">One 30-second video per feature, to learn the software on your own.</p>
+</header>
+<main>
+    <article id="prise-en-charge" class="card">
+      <div class="num">1</div>
+      <h2>Check in a device</h2>
+      <video controls playsinline preload="metadata" src="prise-en-charge.mp4" poster="prise-en-charge.jpg"></video>
+    </article>
+    <article id="caisse" class="card">
+      <div class="num">2</div>
+      <h2>Ring up a sale</h2>
+      <video controls playsinline preload="metadata" src="caisse.mp4" poster="caisse.jpg"></video>
+    </article>
+    <article id="suivi-livraison" class="card">
+      <div class="num">3</div>
+      <h2>Track and hand back a repair</h2>
+      <video controls playsinline preload="metadata" src="suivi-livraison.mp4" poster="suivi-livraison.jpg"></video>
+    </article>
+    <article id="grille-tarifaire" class="card">
+      <div class="num">4</div>
+      <h2>Fill in your price list</h2>
+      <video controls playsinline preload="metadata" src="grille-tarifaire.mp4" poster="grille-tarifaire.jpg"></video>
+    </article>
+    <article id="stock-commandes" class="card">
+      <div class="num">5</div>
+      <h2>Stock and supplier orders</h2>
+      <video controls playsinline preload="metadata" src="stock-commandes.mp4" poster="stock-commandes.jpg"></video>
+    </article>
+    <article id="inventaire" class="card">
+      <div class="num">6</div>
+      <h2>Do a stock count</h2>
+      <video controls playsinline preload="metadata" src="inventaire.mp4" poster="inventaire.jpg"></video>
+    </article>
+    <article id="cloture-caisse" class="card">
+      <div class="num">7</div>
+      <h2>Close the till at night</h2>
+      <video controls playsinline preload="metadata" src="cloture-caisse.mp4" poster="cloture-caisse.jpg"></video>
+    </article>
+    <article id="garantie-relances" class="card">
+      <div class="num">8</div>
+      <h2>Warranty and forgotten devices</h2>
+      <video controls playsinline preload="metadata" src="garantie-relances.mp4" poster="garantie-relances.jpg"></video>
+    </article>
+</main>
+<footer>Questions? <a href="https://wa.me/213671777134">WhatsApp +213 671 77 71 34</a> · Free 7-day trial</footer>
+</body>
+</html>
