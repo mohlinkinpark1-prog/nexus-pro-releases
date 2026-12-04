@@ -186,6 +186,33 @@
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
 
+  // Langue : ?l=en|fr, sinon celle du navigateur (français / arabe → français, autre → anglais).
+  var nav = (params.get('l') || navigator.language || 'fr').toLowerCase().slice(0, 2);
+  var EN = nav !== 'fr' && nav !== 'ar';
+  var L = function (fr, en) { return EN ? en : fr; };
+  if (EN) {
+    STATUS.RECU = { label: 'Device received', tone: 'info', step: 0, title: 'Your device has arrived', lead: 'The workshop will examine it very soon.' };
+    STATUS.EN_DIAGNOSTIC = { label: 'Diagnosis in progress', tone: 'info', step: 1, title: 'Diagnosis in progress', lead: 'A technician is looking for the cause of the issue.' };
+    STATUS.EN_REPARATION = { label: 'Repair in progress', tone: 'info', step: 2, title: 'Repair in progress', lead: 'Your device is in the technician’s hands.' };
+    STATUS.ATTENTE_PIECE = { label: 'Waiting for a part', tone: 'warn', step: 2, title: 'Waiting for a part', lead: 'The part needed has been ordered. The repair will resume as soon as it arrives.' };
+    STATUS.REPARE = { label: 'Ready for pickup', tone: 'ok', step: 3, title: 'Your device is ready', lead: 'You can come and collect it at the workshop, with your ticket.' };
+    STATUS.LIVRE = { label: 'Collected', tone: 'ok', step: 4, title: 'Device collected', lead: 'Thank you for your trust.' };
+    STATUS.ANNULE = { label: 'Ticket cancelled', tone: 'danger', step: -1, title: 'Ticket cancelled', lead: 'Contact the workshop for more information.' };
+    STATUS.INCONNU = { label: 'Status unavailable', tone: 'warn', step: -1, title: 'Status not published yet', lead: 'The details of this ticket are not online yet. Contact the workshop if needed.' };
+    document.documentElement.lang = 'en';
+    document.title = 'Repair tracking — NEXUS PRO';
+    var txt = function (sel, v) { var e = document.querySelector(sel); if (e) e.textContent = v; };
+    txt('header span', 'Repair tracking');
+    ['Received', 'Diagnosis', 'Repair', 'Ready', 'Collected'].forEach(function (v, i) { var li = $('steps').children[i]; if (li) li.textContent = v; });
+    $('steps').setAttribute('aria-label', 'Repair steps');
+    $('loading').setAttribute('aria-label', 'Loading tracking');
+    var dts = document.querySelectorAll('dl dt');
+    ['Ticket', 'Device', 'Dropped off on', 'Return', 'Warranty'].forEach(function (v, i) { if (dts[i]) dts[i].textContent = v; });
+    txt('#empty h1', 'Track your repair');
+    txt('#empty p', 'Scan the QR code on your drop-off ticket, or open the tracking link sent by your workshop.');
+    txt('footer', 'Status updated by your workshop · NEXUS PRO');
+  }
+
   // Paramètres du lien : tout est vérifié, rien n'est injecté en HTML.
   var numero = (params.get('d') || '').trim().slice(0, 40);
   var urlStatus = STATUS[params.get('s')] ? params.get('s') : null;
@@ -205,7 +232,7 @@
     if (isNaN(d.getTime())) return '';
     var opts = { day: 'numeric', month: 'long', year: 'numeric' };
     if (withTime) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
-    return d.toLocaleString('fr-FR', opts);
+    return d.toLocaleString(EN ? 'en-GB' : 'fr-FR', opts);
   }
 
   function row(id, value) {
@@ -224,7 +251,7 @@
     badge.setAttribute('data-tone', meta.tone);
     $('title').textContent = meta.title;
     $('lead').textContent = meta.lead;
-    document.title = meta.label + ' — Suivi de réparation';
+    document.title = meta.label + L(' — Suivi de réparation', ' — Repair tracking');
 
     // Étapes (masquées pour un dossier annulé).
     var steps = $('steps');
@@ -241,7 +268,7 @@
     row('reception', date(data.date_reception));
 
     var restitution = date(data.date_restitution);
-    $('restitution-dt').textContent = code === 'LIVRE' ? 'Récupéré le' : 'Restitution prévue';
+    $('restitution-dt').textContent = code === 'LIVRE' ? L('Récupéré le', 'Collected on') : L('Restitution prévue', 'Expected return');
     row('restitution', restitution);
 
     var garantie = '';
@@ -250,15 +277,15 @@
       var fin = new Date(data.date_restitution);
       if (!isNaN(fin.getTime())) {
         fin.setDate(fin.getDate() + jours);
-        garantie = 'Jusqu’au ' + date(fin);
+        garantie = L('Jusqu’au ', 'Until ') + date(fin);
       }
     } else if (jours > 0) {
-      garantie = jours + ' jours';
+      garantie = jours + L(' jours', ' days');
     }
     row('garantie', garantie);
 
     var maj = date(data.maj, true);
-    $('maj').textContent = maj ? 'Dernière mise à jour : ' + maj : '';
+    $('maj').textContent = maj ? L('Dernière mise à jour : ', 'Last update: ') + maj : '';
     $('maj').hidden = !maj;
 
     show('dossier');
